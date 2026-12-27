@@ -1,21 +1,35 @@
-name: Build iOS IPA v2
+name: Build & Release iOS IPA
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: write
 
 jobs:
   build-ios:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+
       - name: Install XcodeGen
         run: brew install xcodegen
+
       - name: Build unsigned IPA
         run: ./scripts/build_ios_ipa.sh
+
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BloodBrowserIOS-v2-ipa
+          name: BloodBrowserIOS-ipa
           path: dist/BloodBrowserIOS.ipa
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/BloodBrowserIOS.ipa
+          generate_release_notes: true
