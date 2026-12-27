@@ -1,0 +1,21 @@
+name: Build iOS IPA v2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Build unsigned IPA
+        run: ./scripts/build_ios_ipa.sh
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BloodBrowserIOS-v2-ipa
+          path: dist/BloodBrowserIOS.ipa

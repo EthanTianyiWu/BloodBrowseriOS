@@ -1,0 +1,61 @@
+{
+  "" : {
+    "const-values" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS-primary.swiftconstvalues",
+    "dependencies" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS-primary.d",
+    "diagnostics" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS-primary.dia",
+    "emit-module-dependencies" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS-primary-emit-module.dia",
+    "pch" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS-primary.swiftdeps"
+  },
+  "/Users/ethan/Downloads/BloodBrowserIOS/BloodBrowserIOS/App/BloodBrowserIOSApp.swift" : {
+    "index-unit-output-path" : "/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOSApp.o",
+    "llvm-bc" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOSApp.bc",
+    "object" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOSApp.o"
+  },
+  "/Users/ethan/Downloads/BloodBrowserIOS/BloodBrowserIOS/App/IOSBrowserStore.swift" : {
+    "index-unit-output-path" : "/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/IOSBrowserStore.o",
+    "llvm-bc" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/IOSBrowserStore.bc",
+    "object" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/IOSBrowserStore.o"
+  },
+  "/Users/ethan/Downloads/BloodBrowserIOS/BloodBrowserIOS/Models/BrowserModels.swift" : {
+    "index-unit-output-path" : "/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BrowserModels.o",
+    "llvm-bc" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BrowserModels.bc",
+    "object" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BrowserModels.o"
+  },
+  "/Users/ethan/Downloads/BloodBrowserIOS/BloodBrowserIOS/Services/StorageAndAdBlockService.swift" : {
+    "index-unit-output-path" : "/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/StorageAndAdBlockService.o",
+    "llvm-bc" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/StorageAndAdBlockService.bc",
+    "object" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/StorageAndAdBlockService.o"
+  },
+  "/Users/ethan/Downloads/BloodBrowserIOS/BloodBrowserIOS/Services/UpstreamMonitorService.swift" : {
+    "index-unit-output-path" : "/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/UpstreamMonitorService.o",
+    "llvm-bc" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/UpstreamMonitorService.bc",
+    "object" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/UpstreamMonitorService.o"
+  },
+  "/Users/ethan/Downloads/BloodBrowserIOS/BloodBrowserIOS/Views/IOSContentView.swift" : {
+    "index-unit-output-path" : "/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/IOSContentView.o",
+    "llvm-bc" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/IOSContentView.bc",
+    "object" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/IOSContentView.o"
+  },
+  "/Users/ethan/Downloads/BloodBrowserIOS/BloodBrowserIOS/Views/IOSSheetsView.swift" : {
+    "index-unit-output-path" : "/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/IOSSheetsView.o",
+    "llvm-bc" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/IOSSheetsView.bc",
+    "object" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/IOSSheetsView.o"
+  },
+  "/Users/ethan/Downloads/BloodBrowserIOS/BloodBrowserIOS/Views/IOSWebView.swift" : {
+    "index-unit-output-path" : "/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/IOSWebView.o",
+    "llvm-bc" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/IOSWebView.bc",
+    "object" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/IOSWebView.o"
+  },
+  "/Users/ethan/Downloads/BloodBrowserIOS/BloodBrowserIOS/Views/LiquidGlass.swift" : {
+    "index-unit-output-path" : "/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/LiquidGlass.o",
+    "llvm-bc" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/LiquidGlass.bc",
+    "object" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/LiquidGlass.o"
+  },
+  "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "index-unit-output-path" : "/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/GeneratedAssetSymbols.o"
+  }
+}

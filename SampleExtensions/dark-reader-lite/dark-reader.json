@@ -1,0 +1,7 @@
+{
+  "name": "Simple Dark Reader",
+  "version": "1.0.0",
+  "description": "可通过 iPhone「插件与脚本 → 从文件导入」直接安装",
+  "matches": ["<all_urls>"],
+  "css": "html, body { background-color: #16181c !important; color: #e5e7eb !important; } a { color: #7cb7ff !important; }"
+}

@@ -1,0 +1,12 @@
+{
+  "/Users/ethan/Downloads/BloodBrowserIOS/BloodBrowserIOS/App/BloodBrowserIOSApp.swift" : {
+    "abi-baseline-json" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS.abi.json",
+    "const-values" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS-primary.swiftconstvalues",
+    "dependencies" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS-primary.d",
+    "diagnostics" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS-primary.dia",
+    "objc-header" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS-Swift.h",
+    "swiftdoc" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS.swiftdoc",
+    "swiftmodule" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS.swiftmodule",
+    "swiftsourceinfo" : "/Users/ethan/Downloads/BloodBrowserIOS/dist/DerivedData/Build/Intermediates.noindex/BloodBrowserIOS.build/Release-iphoneos/BloodBrowserIOS.build/Objects-normal/arm64/BloodBrowserIOS.swiftsourceinfo"
+  }
+}
