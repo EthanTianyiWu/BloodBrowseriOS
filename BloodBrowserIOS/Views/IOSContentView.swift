@@ -139,6 +139,7 @@ struct IOSContentView: View {
                 .environmentObject(store)
                 .presentationDragIndicator(.visible)
         }
+        .sheet(isPresented: $store.showPasswords) { PasswordsSheet().environmentObject(store) }
         .sheet(isPresented: $store.showSettings) {
             SettingsSheet()
                 .environmentObject(store)

@@ -11,7 +11,13 @@ enum NavigationDockState {
 @MainActor
 final class IOSBrowserStore: ObservableObject {
     @Published var tabs: [IOSTab] = []
-    @Published var selectedTabID: UUID?
+    @Published var selectedTabID: UUID? {
+        didSet {
+            if let id = selectedTabID {
+                UserDefaults.standard.set(id.uuidString, forKey: "ios.session.activeTabID")
+            }
+        }
+    }
     @Published var bookmarks: [BookmarkItem] = []
     @Published var history: [HistoryEntry] = []
     @Published var extensions: [LocalExtension] = []
@@ -24,6 +30,11 @@ final class IOSBrowserStore: ObservableObject {
             UserDefaults.standard.set(searchPreset.rawValue, forKey: "ios.search.preset")
         }
     }
+    @Published var customSearchTemplate: String {
+        didSet {
+            UserDefaults.standard.set(customSearchTemplate, forKey: "ios.search.custom")
+        }
+    }
 
     // UI States
     @Published var showAddressSheet = false
@@ -31,6 +42,7 @@ final class IOSBrowserStore: ObservableObject {
     @Published var showBookmarks = false
     @Published var showHistory = false
     @Published var showExtensions = false
+    @Published var showPasswords = false
     @Published var showSettings = false
     @Published var showFindBar = false
     @Published var dockState: NavigationDockState = .expanded
@@ -39,12 +51,14 @@ final class IOSBrowserStore: ObservableObject {
     @Published var toastMessage: String?
 
     let monitor = UpstreamMonitorService()
+    let vault = PasswordVaultService()
     private let storage = StorageService.shared
     private let haptic = UIImpactFeedbackGenerator(style: .light)
 
     init() {
-        let savedSearch = UserDefaults.standard.string(forKey: "ios.search.preset") ?? SearchEnginePreset.duckduckgo.rawValue
-        searchPreset = SearchEnginePreset(rawValue: savedSearch) ?? .duckduckgo
+        let savedSearch = UserDefaults.standard.string(forKey: "ios.search.preset") ?? SearchEnginePreset.google.rawValue
+        searchPreset = SearchEnginePreset(rawValue: savedSearch) ?? .google
+        customSearchTemplate = UserDefaults.standard.string(forKey: "ios.search.custom") ?? "https://www.google.com/search?q=%s"
 
         bookmarks = storage.loadBookmarks()
         history = storage.loadHistory()
@@ -56,7 +70,13 @@ final class IOSBrowserStore: ObservableObject {
             selectedTabID = initial.id
         } else {
             tabs = savedTabs
-            selectedTabID = savedTabs.first?.id
+            if let rawID = UserDefaults.standard.string(forKey: "ios.session.activeTabID"),
+               let uuid = UUID(uuidString: rawID),
+               savedTabs.contains(where: { $0.id == uuid }) {
+                selectedTabID = uuid
+            } else {
+                selectedTabID = savedTabs.first?.id
+            }
         }
         monitor.checkIfDue()
     }
@@ -358,6 +378,10 @@ final class IOSBrowserStore: ObservableObject {
         if s.hasPrefix("http://") || s.hasPrefix("https://") { return s }
         if !s.contains(" ") && s.contains(".") { return "https://\(s)" }
         let enc = s.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? s
-        return searchPreset.template.replacingOccurrences(of: "%s", with: enc)
+        let tpl = searchPreset.template ?? {
+            let trimmed = customSearchTemplate.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? "https://www.google.com/search?q=%s" : trimmed
+        }()
+        return tpl.replacingOccurrences(of: "%s", with: enc)
     }
 }

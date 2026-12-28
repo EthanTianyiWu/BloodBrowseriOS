@@ -22,6 +22,9 @@ struct IOSWebView: UIViewRepresentable {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = tab.isPrivate ? .nonPersistent() : .default()
         config.allowsInlineMediaPlayback = true
+        // 安全加固：禁止脚本无手势自动弹窗、禁止跨文件访问
+        config.preferences.javaScriptCanOpenWindowsAutomatically = false
+        config.preferences.setValue(false, forKey: "allowFileAccessFromFileURLs")
 
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = context.coordinator

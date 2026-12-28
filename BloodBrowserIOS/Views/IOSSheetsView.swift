@@ -557,6 +557,20 @@ struct SettingsSheet: View {
                             Text(p.name).tag(p)
                         }
                     }
+                    if store.searchPreset == .custom {
+                        TextField("自定义搜索模板（%s 代替关键词）", text: $store.customSearchTemplate)
+                            .keyboardType(.URL)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                    }
+                    Button {
+                        store.showSettings = false
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                            store.showPasswords = true
+                        }
+                    } label: {
+                        LabeledContent("加密密码本（钥匙串）", value: "\(store.vault.credentials.count) 条")
+                    }
                     Toggle("网络层广告与追踪拦截", isOn: $store.adBlockEnabled)
                     Button(role: .destructive) {
                         ContentBlockerService.shared.clearWebsiteData {
@@ -582,7 +596,7 @@ struct SettingsSheet: View {
                 } header: {
                     Text("引擎模式")
                 } footer: {
-                    Text("默认使用 iOS 系统内置 WebKit 内核（零后台进程、最低内存占用）；如 Mac 上运行了 BloodBrowser，可切换为远程节点进行联动。")
+                    Text("默认使用 iOS 系统内置 WebKit 内核（零后台进程、最低内存占用）；如 Mac 上运行了 Hydrogen，可切换为远程节点进行联动。")
                 }
 
                 Section("Blood Browser 上游版本监控") {
@@ -609,11 +623,98 @@ struct SettingsSheet: View {
                 }
 
                 Section("关于") {
-                    LabeledContent("版本", value: "2.1.0")
+                    LabeledContent("版本", value: "2.5.0")
                     LabeledContent("设计语言", value: "Liquid Glass / Search-iOS 极简")
                 }
             }
             .navigationTitle("设置")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("完成") { dismiss() } }
+            }
+        }
+    }
+}
+
+
+// MARK: - 加密密码本（iOS Keychain）
+struct PasswordsSheet: View {
+    @EnvironmentObject var store: IOSBrowserStore
+    @Environment(\.dismiss) var dismiss
+    @State private var domain = ""
+    @State private var username = ""
+    @State private var password = ""
+    @State private var revealedID: UUID?
+    @State private var errorText: String?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("添加账号密码") {
+                    TextField("网站域名（如 github.com）", text: $domain)
+                        .keyboardType(.URL)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                    TextField("用户名 / 邮箱", text: $username)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                    SecureField("密码", text: $password)
+                    Button("硬件级加密保存") {
+                        do {
+                            try store.vault.saveCredential(domain: domain, username: username, password: password)
+                            domain = ""; username = ""; password = ""; errorText = nil
+                            store.showToast("已加密保存到系统钥匙串")
+                        } catch {
+                            errorText = error.localizedDescription
+                        }
+                    }
+                    if let err = errorText {
+                        Text(err).font(.caption).foregroundColor(.red)
+                    }
+                }
+
+                Section("已保存 (\(store.vault.credentials.count))") {
+                    if store.vault.credentials.isEmpty {
+                        Text("尚未保存账号密码，所有密码仅经由 iOS 钥匙串加密存储。")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    } else {
+                        ForEach(store.vault.credentials) { item in
+                            VStack(alignment: .leading, spacing: 4) {
+                                HStack {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(item.domain).font(.system(size: 15, weight: .semibold))
+                                        Text(item.username).font(.caption).foregroundColor(.secondary)
+                                    }
+                                    Spacer()
+                                    Button(revealedID == item.id ? "隐藏" : "显示") {
+                                        revealedID = (revealedID == item.id) ? nil : item.id
+                                    }
+                                    .buttonStyle(.borderless)
+                                    Button("复制") {
+                                        if let pwd = store.vault.readPassword(for: item) {
+                                            UIPasteboard.general.string = pwd
+                                            store.showToast("已复制密码")
+                                        }
+                                    }
+                                    .buttonStyle(.borderless)
+                                }
+                                if revealedID == item.id, let pwd = store.vault.readPassword(for: item) {
+                                    Text(pwd)
+                                        .font(.system(size: 13, design: .monospaced))
+                                        .textSelection(.enabled)
+                                }
+                            }
+                            .swipeActions {
+                                Button(role: .destructive) { store.vault.deleteCredential(item) } label: {
+                                    Label("删除", systemImage: "trash")
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("加密密码本")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("完成") { dismiss() } }
             }

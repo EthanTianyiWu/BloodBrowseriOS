@@ -14,28 +14,31 @@ enum EngineMode: String, Codable, CaseIterable, Identifiable {
 }
 
 enum SearchEnginePreset: String, Codable, CaseIterable, Identifiable {
-    case duckduckgo = "duckduckgo"
     case google = "google"
+    case duckduckgo = "duckduckgo"
     case bing = "bing"
     case baidu = "baidu"
+    case custom = "custom"
 
     var id: String { rawValue }
 
     var name: String {
         switch self {
-        case .duckduckgo: return "DuckDuckGo"
         case .google: return "Google"
+        case .duckduckgo: return "DuckDuckGo"
         case .bing: return "Bing"
         case .baidu: return "百度"
+        case .custom: return "自定义"
         }
     }
 
-    var template: String {
+    var template: String? {
         switch self {
-        case .duckduckgo: return "https://duckduckgo.com/?q=%s"
         case .google: return "https://www.google.com/search?q=%s"
+        case .duckduckgo: return "https://duckduckgo.com/?q=%s"
         case .bing: return "https://www.bing.com/search?q=%s"
         case .baidu: return "https://www.baidu.com/s?wd=%s"
+        case .custom: return nil
         }
     }
 }

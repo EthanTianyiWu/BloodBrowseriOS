@@ -49,8 +49,13 @@ final class UpstreamMonitorService: ObservableObject {
                 return
             }
             let info = try JSONDecoder().decode(GitHubReleaseInfo.self, from: data)
+            if let candidate = URL(string: info.htmlURL),
+               candidate.scheme?.lowercased() == "https",
+               let host = candidate.host?.lowercased(),
+               host == "github.com" || host == "api.github.com" {
+                releaseURL = candidate
+            }
             latestTag = info.tagName
-            releaseURL = URL(string: info.htmlURL)
             lastCheck = Date()
             UserDefaults.standard.set(lastCheck!.timeIntervalSince1970, forKey: "ios.update.lastCheck")
             statusText = "上游最新 Release：\(info.tagName)"
