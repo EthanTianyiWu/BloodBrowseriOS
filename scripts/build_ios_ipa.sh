@@ -30,5 +30,5 @@ xcodebuild \
 
 cp -R "${DIST_DIR}/DerivedData/Build/Products/Release-iphoneos/${APP_NAME}.app" "${DIST_DIR}/Payload/"
 cd "${DIST_DIR}"
-zip -r "${APP_NAME}.ipa" Payload
-echo "✅ 打包完成：${DIST_DIR}/${APP_NAME}.ipa"
+zip -r "Hydrogen-iOS-v2.5.ipa" Payload
+echo "✅ 打包完成：${DIST_DIR}/Hydrogen-iOS-v2.5.ipa"
